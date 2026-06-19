@@ -73,4 +73,8 @@ def delete_todo(todo_id):
 
 if __name__ == "__main__":
     init_db()
-    app.run(debug=True, port=5000)
+    # Debug mode is OFF by default. Enabling it activates the Werkzeug
+    # interactive debugger, which can expose source/state and execute
+    # arbitrary code. Only enable it via an explicit local opt-in.
+    debug = os.environ.get("FLASK_DEBUG", "").lower() in ("1", "true", "yes", "on")
+    app.run(debug=debug, host="127.0.0.1", port=5000)
